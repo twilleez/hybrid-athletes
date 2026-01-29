@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#0e141c"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>Hybrid Athlete System</title>
+  <style>
+    :root{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      --bg:#0b0f14; --panel:#101826; --panel2:#0c121b; --border:#263244;
+      --text:#e9eef5; --muted:#b9c4d3; --accent:#9ecbff; --good:#9ae6b4;
+      line-height:1.35;
+    }
+    body{
+  color: var(--text);
+margin:0;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;background: var(--bg);border-bottom:1px solid var(--border);z-index:10}
+    header .wrap{max-width:1200px;margin:0 auto;padding:14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:linear-gradient(180deg,#142136,#0c121b)}
+    h1{margin:0;font-size:16px}
+    .tag{color:var(--muted);font-size:12px}
+    main{max-width:1200px;margin:0 auto;padding:14px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:8px 10px;border-radius:999px;font-size:13px;cursor:pointer}
+    .tab[aria-selected="true"]{border-color:#3b5b7a;color:var(--accent)}
+    .grid{display:grid;gap:12px}
+    @media (min-width:1020px){.grid{grid-template-columns:1fr 1fr}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px}
+    .card h2{margin:0 0 10px;font-size:15px}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    input,select,button,textarea{
+      width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--border);
+      background:var(--panel2);color:var(--text);padding:10px 10px;font-size:14px;
+    }
+    textarea{min-height:140px;white-space:pre-line}
+    button{cursor:pointer;background:#1a2638;border-color:#2b3b52}
+    button:hover{filter:brightness(1.06)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center}
+    .kpi .val{font-size:20px;font-weight:750}
+    .kpi .lbl{color:var(--muted);font-size:12px}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--accent);background:var(--panel2);margin-right:6px;margin-top:6px}
+    table{width:100%;border-collapse:separate;border-spacing:0}
+    th,td{padding:10px 8px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
+    th{color:var(--muted);text-align:left;font-weight:600}
+    .muted{color:var(--muted);font-size:12px}
+    .right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .danger{color:#ff9aa2}
+    .hide{display:none!important}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:12px}
+    .canvasWrap{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:10px}
+    canvas{width:100%;height:220px;display:block}
+    @media print{
+      header, .tabs, .noPrint{display:none!important}
+      body{background:white;color:black}
+      .card{border:1px solid #ddd;background:white}
+      .kpi, input, select, textarea, button{border:1px solid #ddd}
+      .canvasWrap{border:1px solid #ddd}
+    }
+  
+/* v6 theme */
+body{ background: var(--bg); color: var(--text); }
+a{ color: var(--accent); }
+.card, .panel, .box{ background: var(--panel); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+input, select, textarea{
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+input::placeholder{ color: rgba(154,167,178,.7); }
+label{ color: var(--muted); font-size: 12px; letter-spacing: .2px; }
+h1,h2,h3{ letter-spacing: -0.4px; }
+.muted{ color: var(--muted) !important; }
+.pill{
+  background: rgba(90,167,255,.10);
+  border: 1px solid rgba(90,167,255,.25);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+button, .btn{
+  background: var(--accent);
+  color: #06101a;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary, .btn.secondary{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+button:disabled{ opacity: .6; cursor:not-allowed; }
+hr{ border:0; border-top:1px solid var(--border); opacity:.9; }
+pre, .mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  overflow:auto;
+}
+/* Better spacing on mobile */
+@media (max-width: 720px){
+  .row{ gap: 10px !important; }
+  input, select, textarea{ width: 100%; }
+}
+
+.mono{
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+ font-size:14px;
+ line-height:1.5;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Hybrid Athlete System</h1>
+        <div class="tag">Strength • Performance • Durability (Basketball + Football)</div>
+      </div>
+    </div>
+    <div class="right noPrint">
+      <button id="btnInstall" class="hide" type="button">Install</button>
+      <button id="btnPrint" type="button">Print workout card</button>
+      <button id="btnCopy" type="button">Copy summary</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs noPrint" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-tab="athlete">Athlete</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="program">Program</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="logger">Lift Logger</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="progress">Progress</button>
+<button role="tab" data-tab="faq" aria-selected="false">FAQ</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="roster">Roster</button>
+  </div>
+
+  <section class="grid" id="tab-athlete">
+    <div class="card">
+      <h2>Athlete inputs</h2>
+
+      <div class="row">
+        <div>
+          <label for="athleteName">Athlete name</label>
+          <input id="athleteName" placeholder="e.g., Willie / John D." />
+        </div>
+        <div>
+          <label for="sport">Sport focus</label>
+          <select id="sport">
+            <option value="basketball" selected>Basketball</option>
+            <option value="football">Football</option>
+            <option value="volleyball">Volleyball</option>
+            <option value="baseball">Baseball</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div>
+          <label for="userMode">Who is using the app?</label>
+          <select id="userMode">
+            <option value="athlete" selected>Athlete</option>
+            <option value="coach_individual">Coach – Individual athletes</option>
+            <option value="coach_team">Coach – Team</option>
+          </select>
+          <div class="muted" style="margin-top:6px">Athlete mode hides team tools. Coach – Team enables roster and team views.</div>
+        </div>
+        <div>
+          <label for="level">Development level</label>
+          <select id="level">
+            <option value="youth">Youth development</option>
+            <option value="hs" selected>High school</option>
+            <option value="college">College</option>
+          </select>
+          <div class="muted" style="margin-top:6px">Changes safety limits, volume ceilings, and coaching language.</div>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div>
+          <label>Height</label>
+          <div class="row">
+            <input id="ft" type="number" min="3" max="8" value="5" placeholder="ft"/>
+            <input id="inch" type="number" min="0" max="11" value="11" placeholder="in"/>
+          </div>
+        </div>
+        <div>
+          <label for="lb">Weight (lb)</label>
+          <input id="lb" type="number" min="60" max="500" value="179"/>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="days">Training days/week</label>
+          <select id="days">
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+        <div>
+          <label for="goal">Body composition goal</label>
+          <select id="goal">
+            <option value="recomp" selected>Recomp (leaner + stronger)</option>
+            <option value="cut">Cut (fat loss)</option>
+            <option value="gain">Lean gain (size)</option>
+            <option value="maintain">Maintain</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="difficulty">Workout option</label>
+          <select id="difficulty">
+            <option value="easier">Easier</option>
+            <option value="standard" selected>Standard</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <div class="muted" style="margin-top:6px">Standard matches the current plan. Easier reduces volume; Advanced increases volume.</div>
+        </div>
+        <div>
+          <label class="muted">How this changes the plan</label>
+          <div class="muted">Easier: ~-1 set per exercise. Advanced: ~+1 set per exercise (with quality rules).</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="focusPrimary">Primary performance focus</label>
+          <select id="focusPrimary">
+            <option value="faster" selected>Get faster</option>
+            <option value="jump">Jump higher</option>
+            <option value="explosive">Explosive power</option>
+            <option value="size">Strength & size</option>
+            <option value="durability">Durability / longevity</option>
+          </select>
+        </div>
+        <div>
+          <label for="focusSecondary">Secondary focus (optional)</label>
+          <select id="focusSecondary">
+            <option value="">None</option>
+            <option value="faster">Get faster</option>
+            <option value="jump">Jump higher</option>
+            <option value="explosive">Explosive power</option>
+            <option value="size">Strength & size</option>
+            <option value="durability">Durability / longevity</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="seasonPhase">Season phase</label>
+          <select id="seasonPhase">
+            <option value="offseason" selected>Off-season</option>
+            <option value="preseason">Pre-season</option>
+            <option value="inseason">In-season</option>
+            <option value="postseason">Post-season</option>
+            <option value="rtp">Return-to-play</option>
+          </select>
+          <div class="muted" style="margin-top:6px">In-season reduces volume. RTP limits impact and intensity.</div>
+        </div>
+        <div>
+          <label for="position">Position / role</label>
+          <select id="position">
+            <option value="" selected>Auto (based on sport)</option>
+          </select>
+          <div class="muted" style="margin-top:6px">Options update when you change sport.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="equip">Equipment access</label>
+          <select id="equip">
+            <option value="gym" selected>Full gym</option>
+            <option value="home">Home (DB/bands/pull-up bar)</option>
+            <option value="minimal">Minimal (bodyweight/bands)</option>
+          </select>
+        </div>
+        <div>
+          <label for="psychOn">Sports psychology prompts</label>
+          <select id="psychOn">
+            <option value="on" selected>On (default)</option>
+            <option value="off">Off</option>
+          </select>
+          <div class="muted" style="margin-top:6px">Default is on; athlete can toggle off.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input id="notes" placeholder="Position, injuries, schedule constraints, etc."/>
+        </div>
+        <div>
+          <label for="age">Age (optional, improves calorie estimate)</label>
+          <input id="age" type="number" min="10" max="90" placeholder="If blank, app uses 35"/>
+        </div>
+      </div>
+
+      <div class="row3" style="margin-top:10px">
+        <button id="btnGenerate" type="button">Generate plan</button>
+        <button id="btnSaveProfile" type="button">Save to roster</button>
+        <button id="btnReset" type="button">Reset</button>
+      </div>
+
+      <div class="muted" style="margin-top:10px">
+        Data saves automatically on this device (local storage). Coach mode: save multiple athletes in the roster tab.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Daily targets</h2>
+      <div id="metaPills"></div>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><div class="val" id="kcalVal">—</div><div class="lbl">Calories</div></div>
+        <div class="kpi"><div class="val" id="proVal">—</div><div class="lbl">Protein (g)</div></div>
+        <div class="kpi"><div class="val" id="carbVal">—</div><div class="lbl">Carbs (g)</div></div>
+        <div class="kpi"><div class="val" id="fatVal">—</div><div class="lbl">Fat (g)</div></div>
+      </div>
+      <div class="muted" id="calcNotes" style="margin-top:10px"></div>
+      <div class="muted" style="margin-top:10px">
+        Note: calorie equation uses Mifflin–St Jeor with an activity multiplier based on training days/week.
+      </div>
+    </div>
+  </section>
+
+  <section class="grid hide" id="tab-program">
+    <div class="card">
+      <h2>Strength + landmine plan</h2>
+      <div class="muted">Includes landmine work and coaching notes. Plan adapts to training days/week and equipment.</div>
+      <div id="strengthOut" class="mono" style="margin-top:10px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px;white-space:pre-line"></div>
+      <div id="psychBlock" class="hide" style="margin-top:10px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px">
+        <div class="badge">Sports psychology (optional)</div>
+        <div id="psychOut" style="white-space:pre-line;margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sport performance block</h2>
+      <div class="muted">Focus-driven: faster / jump / explosive / size / durability. Secondary focus is optional.</div>
+      <div id="sportOut" class="mono" style="margin-top:10px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px;white-space:pre-line"></div>
+      <div class="muted" style="margin-top:10px">Tip: Use Lift Logger to track weights by set and see weekly volume and graphs.</div>
+    </div>
+  </section>
+
+  <section class="grid hide" id="tab-logger">
+    <div class="card">
+      <h2>Log today’s lifts (sets × reps × weight)</h2>
+      <div class="muted">Enter each set. The app totals daily volume and weekly tonnage automatically.</div>
+
+      <div class="row">
+        <div>
+          <label for="liftDate">Date</label>
+          <input id="liftDate" type="date"/>
+        </div>
+        <div>
+          <label for="liftExercise">Exercise</label>
+          <select id="liftExercise"></select>
+        </div>
+      </div>
+
+      <div class="row4" style="margin-top:10px">
+        <div>
+          <label for="liftSet">Set #</label>
+          <input id="liftSet" type="number" min="1" value="1"/>
+        </div>
+        <div>
+          <label for="liftReps">Reps</label>
+          <input id="liftReps" type="number" min="1" value="5"/>
+        </div>
+        <div>
+          <label for="liftWeight">Weight (lb)</label>
+          <input id="liftWeight" type="number" min="0" step="5" value="135"/>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnAddSet" type="button">Add set</button>
+        </div>
+      </div>
+
+      <div class="row3" style="margin-top:10px">
+        <button id="btnClearDay" type="button" class="danger">Clear this day</button>
+        <button id="btnExportLiftCSV" type="button">Export lift log CSV</button>
+        <button id="btnAutoWeek" type="button">This week summary</button>
+      </div>
+
+      <div class="muted" id="liftSummary" style="margin-top:10px"></div>
+
+      <div style="overflow:auto;margin-top:10px">
+        <table id="liftTable">
+          <thead>
+            <tr>
+              <th>Date</th><th>Exercise</th><th>Set</th><th>Reps</th><th>Weight</th><th>Volume</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Volume graphs</h2>
+      <div class="muted">Weekly tonnage = sum of (reps × weight) across all logged sets in the week.</div>
+      <div class="canvasWrap" style="margin-top:10px">
+        <canvas id="weeklyTonnageChart" width="900" height="300" aria-label="Weekly tonnage chart"></canvas>
+      </div>
+      <div class="muted" style="margin-top:10px">
+        Tip: For cleaner data, log only working sets (not warm-ups), or mark warm-ups with weight 0.
+      </div>
+    </div>
+  </section>
+
+  <section class="grid hide" id="tab-progress">
+    <div class="card">
+      <h2>Log a check-in</h2>
+      <div class="row">
+        <div>
+          <label for="logDate">Date</label>
+          <input id="logDate" type="date"/>
+        </div>
+        <div>
+          <label for="logWeight">Bodyweight (lb)</label>
+          <input id="logWeight" type="number" min="60" max="500" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="logWaist">Waist (in) (optional)</label>
+          <input id="logWaist" type="number" step="0.1"/>
+        </div>
+        <div>
+          <label id="perfLabel" for="logPerf">Performance metric</label>
+          <input id="logPerf" type="number" step="0.1"/>
+          <div class="muted" id="perfHint"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="logBench">Bench (lb)</label>
+          <input id="logBench" type="number" step="5"/>
+        </div>
+        <div>
+          <label for="logSquat">Squat (lb)</label>
+          <input id="logSquat" type="number" step="5"/>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="logDead">Deadlift / RDL (lb)</label>
+          <input id="logDead" type="number" step="5"/>
+        </div>
+        <div>
+          <label for="logNote">Note</label>
+          <input id="logNote" placeholder="Sleep, soreness, focus, etc."/>
+        </div>
+      </div>
+
+      <div class="row3" style="margin-top:10px">
+        <button id="btnAddLog" type="button">Add check-in</button>
+        <button id="btnExportLogs" type="button">Export CSV</button>
+        <button id="btnClearLogs" type="button" class="danger">Clear logs</button>
+      </div>
+      <div class="muted" style="margin-top:10px">Check-ins are stored per athlete on this device.</div>
+    </div>
+
+    <div class="card">
+      <h2>Progress graphs</h2>
+      <div class="row">
+        <div>
+          <label for="graphMetric">Graph metric</label>
+          <select id="graphMetric">
+            <option value="bw">Bodyweight</option>
+            <option value="bench">Bench</option>
+            <option value="squat">Squat</option>
+            <option value="dead">Dead/RDL</option>
+            <option value="perf">Performance metric</option>
+          </select>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnRefreshGraphs" type="button">Refresh graphs</button>
+        </div>
+      </div>
+
+      <div class="canvasWrap" style="margin-top:10px">
+        <canvas id="metricChart" width="900" height="300" aria-label="Metric chart"></canvas>
+      </div>
+
+      <div class="muted" style="margin-top:10px">Graphs use your stored data (no internet needed).</div>
+    </div>
+  </section>
+<section class="grid hide" id="tab-roster">
+    <div class="card">
+      <h2>Roster (Coach mode)</h2>
+      <div class="row" style="margin-top:10px">
+        <button id="btnExportRoster" type="button">Export roster JSON</button>
+        <button id="btnImportRoster" type="button">Import roster JSON</button>
+      </div>
+      <input id="importFile" type="file" accept="application/json" class="hide"/>
+      <div class="muted" style="margin-top:10px">Export/import helps move athletes to another device.</div>
+    </div>
+
+    <div class="card">
+      <h2>Saved athletes</h2>
+      <div style="overflow:auto;margin-top:10px">
+        <table id="rosterTable">
+          <thead>
+            <tr>
+              <th>Name</th><th>Sport</th><th>Ht</th><th>Wt</th><th>Days</th><th>Goal</th><th>Focus</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="muted" style="margin-top:10px">Roster is stored on your device (local storage).</div>
+    </div>
+  </section>
+
+  <div class="card" style="margin-top:12px">
+    <h2>Make it shareable (link)</h2>
+    <div class="muted">
+      Upload this folder to any static host (GitHub Pages / Netlify / Cloudflare Pages). Then share the link.
+      Offline works after first open because of the service worker cache.
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (id)=>document.getElementById(id);
+const LS = {
+  current: "hybridAS_current_v2",
+  roster: "hybridAS_roster_v2",
+  logs: (athId)=>`hybridAS_checkins_v2_${athId}`,
+  liftLogs: (athId)=>`hybridAS_lifts_v2_${athId}`
+};
+
+function uid(){ return Math.random().toString(16).slice(2) + Date.now().toString(16); }
+function lbToKg(lb){ return lb * 0.45359237; }
+function htToCm(ft, inch){ return (ft*12 + inch) * 2.54; }
+function mifflinBMR_male(kg, cm, age){ return 10*kg + 6.25*cm - 5*age + 5; }
+function activityMultiplier(days){ return days==3?1.45:days==4?1.50:days==5?1.55:1.58; }
+function goalAdjustment(goal){ return goal==="cut"?-400:goal==="gain"?250:goal==="maintain"?0:-200; }
+
+function macroPlan(kcalTarget, kg, goal){
+  const protein = Math.round((goal==="cut") ? 2.2*kg : (goal==="recomp") ? 2.0*kg : 1.8*kg);
+  const fat = Math.round(((goal==="cut") ? 0.8 : 0.9) * kg);
+  const carbs = Math.round((kcalTarget - (protein*4 + fat*9)) / 4);
+  return {kcal:kcalTarget, protein, carbs, fat};
+}
+
+function focusLabel(v){
+  return v==="faster"?"Get faster":v==="jump"?"Jump higher":v==="explosive"?"Explosive power":v==="size"?"Strength & size":"Durability";
+}
+
+function difficultyLabel(d){
+  return d==="easier"?"Easier":d==="advanced"?"Advanced":"Standard";
+}
+
+// Post-process plan text. Standard = unchanged.
+// Easier: reduce the leading set-count by 1 (min 2). Advanced: increase by 1 (cap 6).
+function adjustByDifficulty(text, difficulty){
+  if(!difficulty || difficulty==="standard") return text;
+
+  const adjSets = (n)=>{
+    if(difficulty==="easier") return Math.max(2, n-1);
+    if(difficulty==="advanced") return Math.min(6, n+1);
+    return n;
+  };
+
+  // Adjust patterns like "4×8" or "4×4–6"
+  text = text.replace(/\b(\d{1,2})×/g, (m, a)=>{
+    const n = Number(a);
+    if(!Number.isFinite(n)) return m;
+    return String(adjSets(n)) + "×";
+  });
+
+  // Adjust sprint/rep counts like "— 6 reps"
+  text = text.replace(/—\s*(\d{1,2})\s*reps\b/g, (m, a)=>{
+    const n = Number(a);
+    if(!Number.isFinite(n)) return m;
+    const nn = (difficulty==="easier") ? Math.max(3, n-1) : Math.min(12, n+1);
+    return "— " + nn + " reps";
+  });
+
+  const rule = (difficulty==="easier")
+    ? "OPTION: Easier\n- Reduce volume to keep speed + form high.\n- Stop 2–3 reps before failure.\n"
+    : "OPTION: Advanced\n- Add volume only if reps stay clean + fast.\n- Stop sets when reps slow.\n";
+
+  const lines = text.split("\n");
+  if(lines.length>2){
+    lines.splice(1, 0, "", rule.trim(), "");
+    text = lines.join("\n");
+  } else {
+    text = rule + "\n" + text;
+  }
+  return text;
+}
+function psychTemplate(primary, secondary){
+  const sec = secondary ? `Secondary: ${focusLabel(secondary)}.` : "Secondary: none.";
+  return [
+    "PRE-SESSION (60–90 sec)",
+    "- 3 breaths: inhale 4 sec, exhale 6 sec",
+    `- Cue: "${primary==="faster"?"Win the first two steps.":primary==="jump"?"Quiet landings. Big intent.":primary==="explosive"?"Fast intent. Calm breathing.":primary==="size"?"Own the tempo. Earn the pump.":"Smooth reps. Stay fresh."}"`,
+    "",
+    "IN-WORKOUT (10 sec resets)",
+    "- Before each main lift: pick ONE external target (bar speed / drive floor / quiet landing).",
+    "",
+    "POST-SESSION (30 sec)",
+    "- Answer: What felt best today?",
+    `- Primary: ${focusLabel(primary)}. ${sec}`
+  ].join("\n");
+}
+
+function grecoNotes(primary){
+  if(primary==="faster"){
+    return "Teaching (): keep cues minimal; use constraints.\n- If speed work slows, stop.\n- External cue: \"push the ground back\".\n- Quality reps > fatigue reps.";
+  }
+  if(primary==="jump"){
+    return "Teaching (): land like a ninja.\n- Stick the landing 2 sec.\n- Quiet feet = good force absorption.\n- If landings get loud, increase rest.";
+  }
+  if(primary==="explosive"){
+    return "Teaching (): intent rules.\n- Hips initiate, arms finish.\n- Stop the set when reps slow.\n- Think \"snap\" not \"grind\".";
+  }
+  if(primary==="size"){
+    return "Teaching (): earn tension.\n- Control the lowering.\n- Keep 1–2 reps in reserve.\n- Same setup every set (repeatable).";
+  }
+  return "Teaching (): train durable positions.\n- Own the ranges.\n- Smooth reps.\n- Leave the gym better than you came in.";
+}
+
+function strengthTemplate(days, equip, primary, secondary){
+  const isFive = Number(days) >= 5;
+  const variants = {
+    gym: {
+      upperPower: ["Bench Press — 4×4–6","Weighted Pull-ups — 4×4–6","Landmine Press — 3×8/side","Landmine Row — 3×10/side"],
+      lowerPower: ["Back Squat — 4×4–6","Romanian Deadlift — 3×5","Landmine Reverse Lunge — 3×8/side"],
+      pushHyp: ["Incline DB Press — 4×8–12","Dips (weighted if able) — 3×6–10","Landmine Rotation Press — 3×12/side","Lateral Raise — 4×12–15"],
+      pullHyp: ["Lat Pulldown — 4×10–12","Chest-Supported Row — 4×8–12","Landmine Meadows Row — 3×10/side","Rear Delt Fly — 3×12–15"],
+      legsCoreHyp: ["Front Squat — 4×8","Hip Thrust — 3×10","Landmine Lateral Lunge — 3×8/side","Pallof Press — 3×15/side"],
+      upperHyp: ["Incline DB Press — 4×8–12","Lat Pulldown — 4×10–12","Landmine Press — 3×10/side","Lateral Raise — 4×12–15","Curl + Triceps superset — 3×12 each"],
+      lowerHyp: ["Front Squat — 4×8","Hip Thrust — 3×10","Landmine Lateral Lunge — 3×8/side","Core circuit — 10 min"]
+    },
+    home: {
+      upperPower: ["DB Floor Press (heavy) — 4×4–6","Pull-ups (weighted/backpack) — 4×4–6","Landmine Press (or 1-arm DB press) — 3×8/side","1-Arm DB Row — 3×6–8/side"],
+      lowerPower: ["Goblet Squat (heavy) — 4×6–8","DB RDL — 4×6","Landmine Reverse Lunge (or split squat) — 3×8/side"],
+      pushHyp: ["Incline Push-up (loaded) — 4×8–12","DB Press — 3×8–12","Landmine Rotation Press (or band rotation press) — 3×12/side","Lateral Raise — 4×12–20"],
+      pullHyp: ["Pull-ups or Band Pulldown — 4×8–12","Chest-Supported DB Row — 4×10–12","Landmine Meadows Row (or 1-arm row) — 3×10/side","Rear Delt Raises — 3×15"],
+      legsCoreHyp: ["Split Squat — 4×10/side","Hip Thrust — 4×10–15","Landmine Lateral Lunge (or lateral lunge BW) — 3×10/side","Pallof Press — 3×15/side"],
+      upperHyp: ["DB Press — 4×8–12","1-Arm Row — 4×10–12/side","Landmine Press (or 1-arm DB press) — 3×10/side","Shoulders + arms — 10 min"],
+      lowerHyp: ["Split Squat — 4×10/side","DB RDL — 3×10","Hip Thrust — 3×12–15","Core circuit — 10 min"]
+    },
+    minimal: {
+      upperPower: ["Push-up (tempo) — 5×6–10","Band/Row variation — 5×6–10","Band press — 4×10"],
+      lowerPower: ["Tempo squat — 5×8","Lunge — 4×10/side","Plank — 3×45–60s"],
+      pushHyp: ["Push-up variation — 4×10–20","Band press — 3×12–20","Band lateral raise — 4×15–25"],
+      pullHyp: ["Band row — 5×12–20","Band face pull — 3×15–25","Curls — 4×15–25"],
+      legsCoreHyp: ["Split squat — 4×12/side","Glute bridge — 4×20","Side plank — 3×30–45s/side"],
+      upperHyp: ["Push-up — 4×10–20","Band row — 4×12–20","Shoulders + arms — 10 min"],
+      lowerHyp: ["Squat — 4×15","Lunge — 4×12/side","Core circuit — 10 min"]
+    }
+  };
+  const v = variants[equip];
+  const prog = "Progression: when you hit the top rep range on all sets with clean form, add load next session (or add reps if limited). Most sets: 1–3 reps in reserve.";
+  const header = `FOCUS: Primary = ${focusLabel(primary)}${secondary?` | Secondary = ${focusLabel(secondary)}`:""}`;
+  const teaching = grecoNotes(primary);
+
+  if(isFive){
+    return [header,"",
+      "DAY 1 — Upper Power\n- "+v.upperPower.join("\n- "),
+      "DAY 2 — Lower Power\n- "+v.lowerPower.join("\n- "),
+      "DAY 3 — Push Hypertrophy\n- "+v.pushHyp.join("\n- "),
+      "DAY 4 — Pull Hypertrophy\n- "+v.pullHyp.join("\n- "),
+      "DAY 5 — Legs + Core Hypertrophy\n- "+v.legsCoreHyp.join("\n- "),
+      "",teaching,"",prog].join("\n\n");
+  }
+  return [header,"",
+    "DAY 1 — Upper Power\n- "+v.upperPower.join("\n- "),
+    "DAY 2 — Lower Power\n- "+v.lowerPower.join("\n- "),
+    "DAY 3 — Upper Hypertrophy\n- "+v.upperHyp.join("\n- "),
+    "DAY 4 — Lower + Core Hypertrophy\n- "+v.lowerHyp.join("\n- "),
+    "",teaching,"",prog].join("\n\n");
+}
+
+function sportTemplate(sport, primary, secondary, position, seasonPhase, level){
+  const focusLine = `Focus emphasis: Primary = ${focusLabel(primary)}${secondary?` | Secondary = ${focusLabel(secondary)}`:""}`;
+  const seasonLine = `Season phase: ${seasonPhase||"offseason"} | Level: ${level||"hs"}${position?` | Role: ${position}`:""}`;
+
+  // Phase modifiers (simple, transparent)
+  const phaseMod = {
+    offseason: {note:"Build base + skill. Normal volume.", sprintRest:"full"},
+    preseason: {note:"Sharpen speed + power. Slightly higher quality, moderate volume.", sprintRest:"full"},
+    inseason: {note:"Maintain intensity, reduce volume. Keep sessions crisp.", sprintRest:"full"},
+    postseason: {note:"Manage fatigue. Prioritize freshness + quality.", sprintRest:"full"},
+    rtp: {note:"Return-to-play: limit impact, control landings, avoid max effort.", sprintRest:"full"}
+  }[seasonPhase||"offseason"];
+
+  const caps = levelCapsNote(level||"hs", seasonPhase||"offseason");
+
+  if(sport==="basketball"){
+    const a = [];
+    a.push("BASKETBALL PERFORMANCE (2–3×/week)", focusLine, seasonLine, `Notes: ${phaseMod.note}`, `Guide: ${caps}`, "");
+    // Role emphasis
+    const role = position || "";
+    const guardExtra = role==="guard" ? ["- Reactive change-of-direction — 6 reps", "- Closeout → sprint — 6 reps"] : [];
+    const bigExtra   = role==="big" ? ["- Landing + decel emphasis — 5×2", "- Short power jumps — 5×3"] : [];
+    const wingExtra  = role==="wing" ? ["- Lateral to sprint transitions — 6 reps"] : [];
+
+    if(seasonPhase==="rtp"){
+      a.push("A) RTP movement quality",
+        "- March/skip mechanics — 6 min",
+        "- Low pogo (very low) — 3×10",
+        "- Controlled landings (stick) — 4×2");
+    } else if(primary==="faster"){
+      a.push("A) Acceleration & decel",
+        "- 10–20 yd sprints — 6 reps (full recovery)",
+        "- 5–10–5 shuttle — 4 reps",
+        "- Decel drops (stick) — 4×3/side",
+        ...guardExtra, ...wingExtra, ...bigExtra);
+    } else if(primary==="jump" || primary==="explosive"){
+      a.push("A) Plyometrics (quality reps)",
+        "- Approach jumps — 5×2",
+        "- Broad jumps — 4×3",
+        "- Med ball chest pass — 4×5",
+        ...bigExtra);
+    } else {
+      a.push("A) Athletic power",
+        "- Broad jump — 4×3",
+        "- Med ball throws — 4×5");
+    }
+
+    a.push("", "B) Agility + skill (short)",
+      "- Defensive slides — 3×20–30s",
+      "- Form shooting — 50 makes",
+      "- Game-speed shooting — 150–250 makes");
+    if(seasonPhase==="inseason" || seasonPhase==="postseason"){
+      a.push("- Keep total work crisp; stop if legs feel heavy.");
+    }
+    return a.join("\n");
+  }
+
+  if(sport==="football"){
+    const a = [];
+    a.push("FOOTBALL PERFORMANCE (2–3×/week)", focusLine, seasonLine, `Notes: ${phaseMod.note}`, `Guide: ${caps}`, "");
+    const role = position || "";
+    const lineman = role==="lineman";
+    const qb = role==="qb";
+
+    if(seasonPhase==="rtp"){
+      a.push("A) RTP mechanics + tempo",
+        "- A-march/A-skip — 6 min",
+        "- Tempo runs — 8–10 min (easy)",
+        "- Controlled COD — 4×2/side");
+      return a.join("\n");
+    }
+
+    if(primary==="faster"){
+      a.push("A) Acceleration",
+        `- 10–40 yd sprints — ${lineman?5:6} reps (full recovery)`,
+        lineman ? "- Heavy sled pushes — 6×10 yd (if available)" : "- Resisted sled pushes — 6×20 yd (if available)");
+    } else if(primary==="explosive"){
+      a.push("A) Power",
+        "- Hang clean — 5×3 (or high pull)",
+        "- Landmine push press — 4×5",
+        "- Broad jump — 4×3");
+    } else {
+      a.push("A) Power + speed",
+        "- Jump shrug / high pull — 5×3",
+        "- 10–20 yd sprints — 6 reps");
+    }
+
+    a.push("", "B) Agility / COD",
+      "- L-drill — 4 reps",
+      "- Reactive cone drill — 6–10 reps");
+
+    if(qb){
+      a.push("", "QB emphasis",
+        "- Drop → throw footwork — 8–12 min (light)",
+        "- Shoulder-friendly power (landmine) — 3×6");
+    }
+
+    if(seasonPhase==="inseason" || seasonPhase==="postseason"){
+      a.push("", "In-season rule: keep total sprints lower; prioritize freshness.");
+    }
+    return a.join("\n");
+  }
+
+  if(sport==="volleyball"){
+    const a = [];
+    a.push("VOLLEYBALL PERFORMANCE (2–3×/week)", focusLine, seasonLine, `Notes: ${phaseMod.note}`, `Guide: ${caps}`, "");
+    const role = position || "";
+    const setter = role==="setter";
+    const libero = role==="libero";
+
+    if(seasonPhase==="rtp"){
+      a.push("A) RTP landing + shoulder care",
+        "- Controlled approach steps — 6 min",
+        "- Stick landings — 4×2",
+        "- Scap + cuff circuit — 8 min");
+      return a.join("\n");
+    }
+
+    a.push("A) Jump + landing quality",
+      "- Approach jump mechanics — 4×3",
+      "- Lateral shuffle to jump — 3×4/side",
+      "- Deceleration & landing control — 3×3");
+
+    if(setter){
+      a.push("", "Setter emphasis",
+        "- Quick feet ladder/cones — 6–8 min",
+        "- Shoulder-friendly power (landmine press) — 4×5");
+    } else if(libero){
+      a.push("", "Libero/DS emphasis",
+        "- COD + reaction — 10–12 min",
+        "- Low impact pogo — 3×10");
+    } else {
+      a.push("", "Hitter emphasis",
+        "- Broad jumps — 4×3",
+        "- Med ball slam — 4×5");
+    }
+
+    if(seasonPhase==="inseason" || seasonPhase==="postseason"){
+      a.push("", "In-season rule: keep jump counts moderate; quality only.");
+    }
+    return a.join("\n");
+  }
+
+  if(sport==="baseball"){
+    const a = [];
+    a.push("BASEBALL PERFORMANCE (2–3×/week)", focusLine, seasonLine, `Notes: ${phaseMod.note}`, `Guide: ${caps}`, "");
+    const role = position || "";
+    const pitcher = role==="pitcher";
+    const catcher = role==="catcher";
+
+    if(seasonPhase==="rtp"){
+      a.push("A) RTP rotation + shoulder care",
+        "- Easy acceleration 10 yd — 4 reps",
+        "- Controlled rotation (band/med ball light) — 3×6/side",
+        "- Scap + cuff circuit — 10 min");
+      return a.join("\n");
+    }
+
+    a.push("A) Speed + rotation",
+      "- Acceleration (10–20 yd) — 4 reps (full recovery)",
+      "- Rotational power (med ball / landmine) — 4×5/side",
+      "- Deceleration & sprint mechanics — 3×2");
+
+    if(pitcher){
+      a.push("", "Pitcher emphasis",
+        "- Shoulder care + scap control — 4×8",
+        "- Lower body power (light) — 3×3 (jump/snap)");
+    } else if(catcher){
+      a.push("", "Catcher emphasis",
+        "- Hip mobility + squat pattern — 10 min",
+        "- Short acceleration — 4–6 reps");
+    } else {
+      a.push("", "Position-player emphasis",
+        "- COD to sprint — 6 reps",
+        "- Jump/plyo (low volume) — 3×3");
+    }
+
+    if(seasonPhase==="inseason" || seasonPhase==="postseason"){
+      a.push("", "In-season rule: reduce throwing-stress accessories; keep rotation crisp.");
+    }
+    return a.join("\n");
+  }
+
+  return ["GENERAL ATHLETIC PERFORMANCE (2×/week)",focusLine,seasonLine,"",
+    "- Jump variation — 4×3",
+    "- Sprint 10–20 yd — 6 reps",
+    "- Agility — 10–15 min",
+    "- Mobility + core — 10 min"].join("\n");
+}
+
+function currentAthlete(){
+  return {
+    id: $("athleteName").dataset.id || "current",
+    name: ($("athleteName").value||"").trim() || "Athlete",
+    sport: $("sport").value,
+    ft: Number($("ft").value || 0),
+    inch: Number($("inch").value || 0),
+    lb: Number($("lb").value || 0),
+    days: Number($("days").value || 4),
+    goal: $("goal").value,
+    equip: $("equip").value,
+    focusPrimary: $("focusPrimary").value,
+    focusSecondary: $("focusSecondary").value || "",
+    psychOn: $("psychOn").value || "on",
+    difficulty: $("difficulty").value || "standard",
+    userMode: ($("userMode")?$("userMode").value:"athlete"),
+    level: ($("level")?$("level").value:"hs"),
+    seasonPhase: ($("seasonPhase")?$("seasonPhase").value:"offseason"),
+    position: ($("position")?$("position").value:""),
+    notes: ($("notes").value||"").trim(),
+    age: Number($("age").value || 0)
+  };
+}
+
+function updatePositionOptions(){
+  const sport = $("sport").value;
+  const sel = $("position");
+  const current = sel.value || "";
+  let opts = [{v:"", t:"Auto (based on sport)"}];
+
+  if(sport==="basketball"){
+    opts = opts.concat([
+      {v:"guard", t:"Guard"},
+      {v:"wing", t:"Wing"},
+      {v:"big", t:"Big"}
+    ]);
+  } else if(sport==="football"){
+    opts = opts.concat([
+      {v:"skill", t:"Skill (WR/RB/DB)"},
+      {v:"lineman", t:"Lineman (OL/DL)"},
+      {v:"qb", t:"QB"},
+      {v:"special", t:"Special teams"}
+    ]);
+  } else if(sport==="volleyball"){
+    opts = opts.concat([
+      {v:"setter", t:"Setter"},
+      {v:"outside", t:"Outside hitter"},
+      {v:"middle", t:"Middle blocker"},
+      {v:"libero", t:"Libero/DS"}
+    ]);
+  } else if(sport==="baseball"){
+    opts = opts.concat([
+      {v:"pitcher", t:"Pitcher"},
+      {v:"catcher", t:"Catcher"},
+      {v:"infield", t:"Infield"},
+      {v:"outfield", t:"Outfield"}
+    ]);
+  }
+
+  sel.innerHTML = opts.map(o=>`<option value="${escapeAttr(o.v)}">${escapeHtml(o.t)}</option>`).join("");
+  // restore selection if still valid
+  const exists = opts.some(o=>o.v===current);
+  sel.value = exists ? current : "";
+}
+
+function levelCapsNote(level, season){
+  // short, non-medical guidance
+  if(level==="youth"){
+    return (season==="rtp") ? "Youth RTP: prioritize control and pain-free movement." : "Youth: prioritize movement quality; keep volume low and fun.";
+  }
+  if(level==="college"){
+    return (season==="inseason") ? "College in-season: keep intensity, reduce volume." : "College: optimize performance while protecting recovery.";
+  }
+  return (season==="inseason") ? "HS in-season: reduce volume; maintain intent." : "HS: build strength foundation and speed quality.";
+}
+function setPerfUI(sport){
+  if(sport==="basketball"){
+    $("perfLabel").textContent = "Vertical jump (in)";
+    $("perfHint").textContent = "Optional: enter standing or max vert in inches.";
+  } else if(sport==="football"){
+    $("perfLabel").textContent = "40-yard dash (s)";
+    $("perfHint").textContent = "Optional: enter 40-yard time in seconds.";
+  } else if(sport==="volleyball"){
+    $("perfLabel").textContent = "Approach jump (in)";
+    $("perfHint").textContent = "Optional: enter approach jump height in inches.";
+  } else if(sport==="baseball"){
+    $("perfLabel").textContent = "10-yard sprint (s)";
+    $("perfHint").textContent = "Optional: enter 10-yard time in seconds.";
+  } else {
+    $("perfLabel").textContent = "Performance metric";
+    $("perfHint").textContent = "Optional: choose your own metric.";
+  }
+}
+
+function saveCurrent(){ localStorage.setItem(LS.current, JSON.stringify(currentAthlete())); }
+function loadCurrent(){
+  const raw = localStorage.getItem(LS.current);
+  if(!raw) return;
+  try{
+    const a = JSON.parse(raw);
+    $("athleteName").value = a.name || "";
+    $("athleteName").dataset.id = a.id || "current";
+    $("sport").value = a.sport || "basketball";
+    $("ft").value = a.ft ?? 5;
+    $("inch").value = a.inch ?? 11;
+    $("lb").value = a.lb ?? 179;
+    $("days").value = a.days ?? 4;
+    $("goal").value = a.goal || "recomp";
+    $("equip").value = a.equip || "gym";
+    $("focusPrimary").value = a.focusPrimary || "faster";
+    $("focusSecondary").value = a.focusSecondary || "";
+    $("psychOn").value = a.psychOn || "on";
+    $("notes").value = a.notes || "";
+    $("age").value = a.age || "";
+  }catch{}
+}
+
+/* Roster */
+function rosterGet(){ try{ return JSON.parse(localStorage.getItem(LS.roster) || "[]"); }catch{ return []; } }
+function rosterSet(arr){ localStorage.setItem(LS.roster, JSON.stringify(arr)); }
+
+function saveToRoster(){
+  const a = currentAthlete();
+  const roster = rosterGet();
+  if(!a.id || a.id==="current"){ a.id = uid(); $("athleteName").dataset.id = a.id; }
+  const idx = roster.findIndex(x => x.id === a.id);
+  const obj = {...a, updatedAt: new Date().toISOString()};
+  if(idx>=0) roster[idx] = obj; else roster.unshift(obj);
+  rosterSet(roster);
+  saveCurrent();
+  renderRoster();
+  alert("Saved to roster.");
+}
+function loadFromRoster(id){
+  const a = rosterGet().find(x => x.id === id);
+  if(!a) return;
+  $("athleteName").value = a.name || "";
+  $("athleteName").dataset.id = a.id;
+  $("sport").value = a.sport || "basketball";
+  $("ft").value = a.ft ?? 5;
+  $("inch").value = a.inch ?? 11;
+  $("lb").value = a.lb ?? 179;
+  $("days").value = a.days ?? 4;
+  $("goal").value = a.goal || "recomp";
+  $("equip").value = a.equip || "gym";
+  $("focusPrimary").value = a.focusPrimary || "faster";
+  $("focusSecondary").value = a.focusSecondary || "";
+  $("psychOn").value = a.psychOn || "on";
+  $("notes").value = a.notes || "";
+  $("age").value = a.age || "";
+  saveCurrent();
+  render();
+  switchTab("program");
+}
+function deleteFromRoster(id){
+  if(!confirm("Remove athlete from roster?")) return;
+  rosterSet(rosterGet().filter(x => x.id !== id));
+  renderRoster();
+}
+function renderRoster(){
+  const tb = $("rosterTable").querySelector("tbody");
+  tb.innerHTML = "";
+  rosterGet().forEach(a=>{
+    const ht = `${a.ft||""}'${a.inch||""}"`;
+    const focus = `${focusLabel(a.focusPrimary||"faster")}${a.focusSecondary?` + ${focusLabel(a.focusSecondary)}`:""}` + (a.difficulty?` (${difficultyLabel(a.difficulty)})`:"");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${escapeHtml(a.name||"")}</td>
+      <td>${escapeHtml(a.sport||"")}</td>
+      <td>${escapeHtml(ht)}</td>
+      <td>${escapeHtml(String(a.lb||""))}</td>
+      <td>${escapeHtml(String(a.days||""))}</td>
+      <td>${escapeHtml(a.goal||"")}</td>
+      <td>${escapeHtml(focus)}</td>
+      <td>
+        <button type="button" style="width:auto;padding:6px 10px" data-load="${a.id}">Load</button>
+        <button type="button" style="width:auto;padding:6px 10px" class="danger" data-del="${a.id}">Delete</button>
+      </td>
+    `;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("[data-load]").forEach(btn=>btn.addEventListener("click", ()=>loadFromRoster(btn.dataset.load)));
+  tb.querySelectorAll("[data-del]").forEach(btn=>btn.addEventListener("click", ()=>deleteFromRoster(btn.dataset.del)));
+}
+
+/* Check-in logs */
+function logsGet(){
+  const a = currentAthlete();
+  try{ return JSON.parse(localStorage.getItem(LS.logs(a.id)) || "[]"); }catch{ return []; }
+}
+function logsSet(arr){
+  const a = currentAthlete();
+  localStorage.setItem(LS.logs(a.id), JSON.stringify(arr));
+}
+function addCheckin(){
+  const row = {
+    id: uid(),
+    date: $("logDate").value,
+    bw: $("logWeight").value,
+    waist: $("logWaist").value,
+    perf: $("logPerf").value,
+    bench: $("logBench").value,
+    squat: $("logSquat").value,
+    dead: $("logDead").value,
+    note: $("logNote").value
+  };
+  if(!row.date){ alert("Please select a date."); return; }
+  const logs = logsGet();
+  logs.unshift(row);
+  logsSet(logs);
+  drawMetricChart();
+  alert("Check-in added.");
+}
+function exportCheckinsCSV(){
+  const a = currentAthlete();
+  const logs = logsGet();
+  const headers = ["date","bw_lb","waist_in","perf","bench_lb","squat_lb","dead_lb","note"];
+  const rows = logs.map(r=>[
+    r.date||"", r.bw||"", r.waist||"", r.perf||"", r.bench||"", r.squat||"", r.dead||"", (r.note||"").replaceAll('"','""')
+  ]);
+  const csv = [headers.join(","), ...rows.map(r=>r.map(v=>`"${String(v)}"`).join(","))].join("\n");
+  downloadFile(`${a.name.replaceAll(" ","_")}_checkins.csv`, csv, "text/csv");
+}
+function clearCheckins(){
+  if(!confirm("Clear check-ins for this athlete?")) return;
+  const a = currentAthlete();
+  localStorage.removeItem(LS.logs(a.id));
+  drawMetricChart();
+}
+
+/* Lift logs */
+function liftRowsGet(){
+  const a = currentAthlete();
+  try{ return JSON.parse(localStorage.getItem(LS.liftLogs(a.id)) || "[]"); }catch{ return []; }
+}
+function liftRowsSet(arr){
+  const a = currentAthlete();
+  localStorage.setItem(LS.liftLogs(a.id), JSON.stringify(arr));
+}
+function addLiftSet(){
+  const date = $("liftDate").value;
+  if(!date){ alert("Pick a date."); return; }
+  const ex = $("liftExercise").value;
+  const setNo = Number($("liftSet").value || 1);
+  const reps = Number($("liftReps").value || 0);
+  const wt = Number($("liftWeight").value || 0);
+  if(!ex){ alert("Choose an exercise."); return; }
+  if(!(reps>0)){ alert("Enter reps."); return; }
+
+  const row = {id: uid(), date, exercise: ex, setNo, reps, weight: wt, volume: reps*wt};
+  const rows = liftRowsGet();
+  rows.unshift(row);
+  liftRowsSet(rows);
+  $("liftSet").value = String(setNo+1);
+  renderLiftTable(); drawWeeklyTonnage(); updateLiftSummary();
+}
+function deleteLiftRow(id){
+  liftRowsSet(liftRowsGet().filter(r=>r.id!==id));
+  renderLiftTable(); drawWeeklyTonnage(); updateLiftSummary();
+}
+function clearLiftDay(){
+  const date = $("liftDate").value;
+  if(!date){ alert("Pick a date."); return; }
+  if(!confirm("Clear all lift sets for this date?")) return;
+  liftRowsSet(liftRowsGet().filter(r=>r.date!==date));
+  renderLiftTable(); drawWeeklyTonnage(); updateLiftSummary();
+}
+function exportLiftCSV(){
+  const a = currentAthlete();
+  const rows = liftRowsGet().slice().reverse();
+  const headers = ["date","exercise","set","reps","weight_lb","volume"];
+  const csv = [headers.join(",")].concat(rows.map(r=>[
+    r.date, r.exercise, r.setNo, r.reps, r.weight, r.volume
+  ].map(v=>`"${String(v).replaceAll('"','""')}"`).join(","))).join("\n");
+  downloadFile(`${a.name.replaceAll(" ","_")}_liftlog.csv`, csv, "text/csv");
+}
+
+function weekRangeFor(dateStr){
+  const d = new Date(dateStr+"T00:00:00");
+  const day = (d.getDay()+6)%7;
+  const start = new Date(d); start.setDate(d.getDate()-day);
+  const end = new Date(start); end.setDate(start.getDate()+6);
+  const toISO = (x)=>x.toISOString().slice(0,10);
+  return {start: toISO(start), end: toISO(end)};
+}
+function updateLiftSummary(){
+  const date = $("liftDate").value;
+  if(!date){ $("liftSummary").textContent=""; return; }
+  const rows = liftRowsGet();
+  const today = rows.filter(r=>r.date===date);
+  const todayVol = today.reduce((s,r)=>s+Number(r.volume||0),0);
+  const wk = weekRangeFor(date);
+  const weekRows = rows.filter(r=>r.date>=wk.start && r.date<=wk.end);
+  const weekVol = weekRows.reduce((s,r)=>s+Number(r.volume||0),0);
+  $("liftSummary").textContent = `Today’s volume: ${Math.round(todayVol)} lb-reps | Week (${wk.start} to ${wk.end}) volume: ${Math.round(weekVol)} lb-reps | Sets logged today: ${today.length}`;
+}
+function renderLiftTable(){
+  const tb = $("liftTable").querySelector("tbody");
+  tb.innerHTML="";
+  liftRowsGet().forEach(r=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${escapeHtml(r.date)}</td>
+      <td>${escapeHtml(r.exercise)}</td>
+      <td>${escapeHtml(String(r.setNo))}</td>
+      <td>${escapeHtml(String(r.reps))}</td>
+      <td>${escapeHtml(String(r.weight))}</td>
+      <td>${escapeHtml(String(r.volume))}</td>
+      <td><button type="button" style="width:auto;padding:6px 10px" data-liftdel="${r.id}">Remove</button></td>
+    `;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("[data-liftdel]").forEach(btn=>btn.addEventListener("click", ()=>deleteLiftRow(btn.dataset.liftdel)));
+}
+function populateExerciseList(){
+  const options = ["Bench Press","Back Squat","Romanian Deadlift","Front Squat","Hip Thrust",
+    "Weighted Pull-ups","Lat Pulldown","Chest-Supported Row",
+    "Landmine Press","Landmine Row","Landmine Reverse Lunge","Landmine Lateral Lunge","Landmine Push Press","Landmine Meadows Row"
+  ];
+  $("liftExercise").innerHTML = options.map(o=>`<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
+}
+
+/* Charts (no external libs) */
+function drawLineChart(canvasId, labels, values, title){
+  const c = $(canvasId), ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  const padL=48,padR=10,padT=10,padB=30;
+  const W=c.width,H=c.height;
+  const x0=padL,y0=padT,x1=W-padR,y1=H-padB;
+  ctx.strokeStyle="#263244"; ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+  if(!values.length){
+    ctx.fillStyle="#b9c4d3"; ctx.font="14px system-ui";
+    ctx.fillText("No data yet.", x0+12, y0+24); return;
+  }
+  const nums = values.map(v=>Number(v));
+  const vmin = Math.min(...nums), vmax = Math.max(...nums);
+  const span = (vmax-vmin)||1;
+  ctx.fillStyle="#b9c4d3"; ctx.font="12px system-ui";
+  for(let i=0;i<=4;i++){
+    const t = vmin + span*(4-i)/4;
+    const y = y0 + i*(y1-y0)/4;
+    ctx.strokeStyle="#1b2432"; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+    ctx.fillText(String(Math.round(t*10)/10), 6, y+4);
+  }
+  const n=values.length;
+  const xStep=(x1-x0)/Math.max(1,n-1);
+  ctx.strokeStyle="#9ecbff"; ctx.lineWidth=2; ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const v=Number(values[i]);
+    const x=x0+i*xStep;
+    const y=y0+(y1-y0)*(1-(v-vmin)/span);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+  ctx.fillStyle="#9ecbff";
+  for(let i=0;i<n;i++){
+    const v=Number(values[i]);
+    const x=x0+i*xStep;
+    const y=y0+(y1-y0)*(1-(v-vmin)/span);
+    ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle="#b9c4d3"; ctx.font="11px system-ui";
+  const step=Math.ceil(n/6);
+  for(let i=0;i<n;i+=step){
+    const x=x0+i*xStep;
+    ctx.fillText(labels[i].slice(5), x-10, H-10);
+  }
+  ctx.fillStyle="#e9eef5"; ctx.font="12px system-ui";
+  ctx.fillText(title, x0, 18);
+}
+function drawBarChart(canvasId, labels, values, title){
+  const c=$(canvasId), ctx=c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  const padL=48,padR=10,padT=10,padB=30;
+  const W=c.width,H=c.height;
+  const x0=padL,y0=padT,x1=W-padR,y1=H-padB;
+  ctx.strokeStyle="#263244"; ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+  if(!values.length){
+    ctx.fillStyle="#b9c4d3"; ctx.font="14px system-ui";
+    ctx.fillText("No lift sets logged yet.", x0+12, y0+24); return;
+  }
+  const vmax=Math.max(...values.map(v=>Number(v)))||1;
+  ctx.fillStyle="#b9c4d3"; ctx.font="12px system-ui";
+  for(let i=0;i<=4;i++){
+    const t=vmax*(4-i)/4;
+    const y=y0+i*(y1-y0)/4;
+    ctx.strokeStyle="#1b2432"; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+    ctx.fillText(String(Math.round(t)), 6, y+4);
+  }
+  const n=values.length;
+  const slot=(x1-x0)/Math.max(1,n);
+  const barW=slot*0.7;
+  for(let i=0;i<n;i++){
+    const v=Number(values[i]);
+    const h=(y1-y0)*(v/vmax);
+    const x=x0+i*slot+slot*0.15;
+    const y=y1-h;
+    ctx.fillStyle="#9ecbff";
+    ctx.fillRect(x,y,barW,h);
+  }
+  ctx.fillStyle="#b9c4d3"; ctx.font="11px system-ui";
+  const step=Math.ceil(n/6);
+  for(let i=0;i<n;i+=step){
+    const x=x0+i*slot+slot*0.15;
+    ctx.fillText(labels[i].slice(5), x, H-10);
+  }
+  ctx.fillStyle="#e9eef5"; ctx.font="12px system-ui";
+  ctx.fillText(title, x0, 18);
+}
+function drawMetricChart(){
+  const metric=$("graphMetric").value;
+  const rows=logsGet().slice().reverse();
+  const labels=rows.map(r=>r.date||"");
+  const vals=rows.map(r=>{
+    if(metric==="bw") return Number(r.bw||0);
+    if(metric==="bench") return Number(r.bench||0);
+    if(metric==="squat") return Number(r.squat||0);
+    if(metric==="dead") return Number(r.dead||0);
+    return Number(r.perf||0);
+  });
+  const title = metric==="bw"?"Bodyweight (lb)":metric==="bench"?"Bench (lb)":metric==="squat"?"Squat (lb)":metric==="dead"?"Dead/RDL (lb)":"Performance metric";
+  drawLineChart("metricChart", labels, vals, title);
+}
+function weeklyTonnageData(){
+  const rows=liftRowsGet();
+  const map=new Map();
+  for(const r of rows){
+    const wk=weekRangeFor(r.date).start;
+    map.set(wk,(map.get(wk)||0)+Number(r.volume||0));
+  }
+  const labels=Array.from(map.keys()).sort();
+  const values=labels.map(k=>Math.round(map.get(k)));
+  return {labels, values};
+}
+function drawWeeklyTonnage(){
+  const d=weeklyTonnageData();
+  drawBarChart("weeklyTonnageChart", d.labels, d.values, "Weekly tonnage (lb-reps)");
+}
+function thisWeekSummary(){
+  const date=$("liftDate").value;
+  if(!date){ alert("Pick a date."); return; }
+  const wk=weekRangeFor(date);
+  const rows=liftRowsGet().filter(r=>r.date>=wk.start && r.date<=wk.end);
+  const total=rows.reduce((s,r)=>s+Number(r.volume||0),0);
+  const byEx={};
+  for(const r of rows){ byEx[r.exercise]=(byEx[r.exercise]||0)+Number(r.volume||0); }
+  const lines=Object.entries(byEx).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`- ${k}: ${Math.round(v)} lb-reps`);
+  alert(`Week ${wk.start} to ${wk.end}\nTotal: ${Math.round(total)} lb-reps\n\nTop exercises:\n${lines.join("\n")}`);
+}
+
+function applyUserMode(mode){
+  const isAthlete = (mode||"athlete")==="athlete";
+  // Roster tab should be hidden for athlete mode
+  const rosterTabBtn = document.querySelector('[role=tab][data-tab="roster"]');
+  if(rosterTabBtn){
+    rosterTabBtn.style.display = isAthlete ? "none" : "";
+  }
+  const rosterTab = $("tab-roster");
+  if(rosterTab){
+    rosterTab.classList.toggle("hide", isAthlete);
+  }
+  // If athlete and currently on roster, switch back
+  if(isAthlete){
+    const selected = document.querySelector('[role=tab][aria-selected="true"]');
+    if(selected && selected.dataset.tab==="roster"){
+      switchTab("athlete");
+    }
+  }
+}
+
+function money(n){
+  const x = Math.round(n);
+  return "$" + x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+
+function render(){
+  const a=currentAthlete();
+  applyUserMode(a.userMode);
+  updatePositionOptions();
+  const kg=lbToKg(a.lb), cm=htToCm(a.ft,a.inch);
+  const validAnthro = (kg>0 && cm>0);
+  if(!validAnthro){
+    ["kcalVal","proVal","carbVal","fatVal"].forEach(id=>$(id).textContent="—");
+    $("calcNotes").textContent="Enter a valid height and weight (macros will be hidden).";
+  }
+  if(validAnthro){
+  const age=(a.age && a.age>0)?a.age:35;
+  const bmr=mifflinBMR_male(kg,cm,age);
+  const maint=Math.round(bmr*activityMultiplier(a.days));
+  const target=Math.max(1400, maint+goalAdjustment(a.goal));
+  const m=macroPlan(target,kg,a.goal);
+
+  $("kcalVal").textContent=m.kcal; $("proVal").textContent=m.protein; $("carbVal").textContent=m.carbs; $("fatVal").textContent=m.fat;
+
+  const focusStr=`${focusLabel(a.focusPrimary)}${a.focusSecondary?` + ${focusLabel(a.focusSecondary)}`:""}`;
+  $("metaPills").innerHTML=[
+    `<span class="pill">${a.sport==="none"?"General":a.sport}</span>`,
+    `<span class="pill">${a.days}-day split</span>`,
+    `<span class="pill">${a.equip}</span>`,
+    `<span class="pill">${a.goal}</span>`,
+    `<span class="pill">${difficultyLabel(a.difficulty||"standard")}</span>`,
+    `<span class="pill">${focusStr}</span>`
+  ].join("");
+
+  $("calcNotes").textContent=`Maintenance estimate: ${maint} kcal/day. Target: ${m.kcal} kcal/day. (Age used: ${age})`;
+
+  }
+
+  $("strengthOut").textContent=adjustByDifficulty(strengthTemplate(a.days,a.equip,a.focusPrimary,a.focusSecondary), a.difficulty);
+  $("sportOut").textContent=adjustByDifficulty(sportTemplate(a.sport,a.focusPrimary,a.focusSecondary,a.position,a.seasonPhase,a.level), a.difficulty);
+
+  if(a.psychOn==="on"){
+    $("psychBlock").classList.remove("hide");
+    $("psychOut").textContent=psychTemplate(a.focusPrimary,a.focusSecondary);
+  }else{
+    $("psychBlock").classList.add("hide");
+    $("psychOut").textContent="";
+  }
+
+  setPerfUI(a.sport);
+  saveCurrent();
+  renderRoster();
+  populateExerciseList();
+  renderLiftTable();
+  updateLiftSummary();
+  drawWeeklyTonnage();
+  drawMetricChart();
+}
+
+function resetAll(){
+  if(!confirm("Reset current inputs?")) return;
+  localStorage.removeItem(LS.current);
+  $("athleteName").dataset.id="current";
+  $("athleteName").value="";
+  $("sport").value="basketball";
+  $("ft").value=5; $("inch").value=11; $("lb").value=179;
+  $("days").value=4; $("goal").value="recomp"; $("equip").value="gym";
+  $("focusPrimary").value="faster"; $("focusSecondary").value="";
+  $("psychOn").value="on";
+  $("notes").value=""; $("age").value="";
+  render();
+}
+
+function copySummary(){
+  const a=currentAthlete();
+  applyUserMode(a.userMode);
+  updatePositionOptions();
+  const focusStr=`${focusLabel(a.focusPrimary)}${a.focusSecondary?` + ${focusLabel(a.focusSecondary)}`:""}`;
+  const txt=[
+    "Hybrid Athlete System — Summary",
+    `Athlete: ${a.name}`,
+    `Sport: ${a.sport}`,
+    `Height: ${a.ft}'${a.inch}"`,
+    `Weight: ${a.lb} lb`,
+    `Days/week: ${a.days}`,
+    `Goal: ${a.goal}`,
+    `Equipment: ${a.equip}`,
+    `Focus: ${focusStr}`,
+    `Sports psych: ${a.psychOn==="on"?"On":"Off"}`,
+    `Workout option: ${difficultyLabel(a.difficulty||"standard")}`,
+    `Mode: ${a.userMode||"athlete"}`,
+    `Level: ${a.level||"hs"}`,
+    `Season phase: ${a.seasonPhase||"offseason"}`,
+    (a.position?`Position: ${a.position}`:""),
+    a.notes?`Notes: ${a.notes}`:"",
+    "",
+    `Daily targets: ${$("kcalVal").textContent} kcal | P ${$("proVal").textContent}g | C ${$("carbVal").textContent}g | F ${$("fatVal").textContent}g`,
+    "",
+    "Strength + Landmine:",
+    $("strengthOut").textContent,
+    "",
+    "Sport block:",
+    $("sportOut").textContent
+  ].filter(Boolean).join("\n");
+  navigator.clipboard.writeText(txt).then(()=>alert("Copied summary.")).catch(()=>alert("Copy failed."));
+}
+
+function exportRoster(){ downloadFile("hybrid_roster.json", JSON.stringify(rosterGet(),null,2), "application/json"); }
+function importRoster(text){
+  try{
+    const arr=JSON.parse(text); if(!Array.isArray(arr)) throw 0;
+    const clean=arr.map(x=>({
+      id:x.id||uid(), name:x.name||"Athlete", sport:x.sport||"basketball",
+      ft:Number(x.ft||5), inch:Number(x.inch||11), lb:Number(x.lb||179), days:Number(x.days||4),
+      goal:x.goal||"recomp", equip:x.equip||"gym", focusPrimary:x.focusPrimary||"faster",
+      focusSecondary:x.focusSecondary||"", psychOn:x.psychOn||"on", difficulty:x.difficulty||"standard", userMode:x.userMode||"athlete", level:x.level||"hs", seasonPhase:x.seasonPhase||"offseason", position:x.position||"", notes:x.notes||"", age:Number(x.age||0),
+      updatedAt:x.updatedAt||new Date().toISOString()
+    }));
+    rosterSet(clean); renderRoster(); alert("Roster imported.");
+  }catch{ alert("Import failed. Please use a valid roster JSON file."); }
+}
+
+function downloadFile(filename, text, mime){
+  const blob=new Blob([text],{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function escapeHtml(s){ return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
+function escapeAttr(s){ return String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+/* Tabs */
+function switchTab(name){
+  document.querySelectorAll("[role=tab]").forEach(t=>t.setAttribute("aria-selected", t.dataset.tab===name ? "true":"false"));
+  ["athlete","program","logger","progress","roster"].forEach(t=>{
+    const sec=$("tab-"+t); (t===name)?sec.classList.remove("hide"):sec.classList.add("hide");
+  });
+  if(name==="progress"){ setPerfUI(currentAthlete().sport); drawMetricChart(); }
+  if(name==="logger"){ drawWeeklyTonnage(); }
+}
+document.querySelectorAll("[role=tab]").forEach(b=>b.addEventListener("click", ()=>switchTab(b.dataset.tab)));
+
+$("btnGenerate").addEventListener("click", render);
+$("btnSaveProfile").addEventListener("click", saveToRoster);
+$("btnReset").addEventListener("click", resetAll);
+$("btnCopy").addEventListener("click", copySummary);
+$("btnPrint").addEventListener("click", ()=>window.print());
+
+$("btnAddLog").addEventListener("click", addCheckin);
+$("btnExportLogs").addEventListener("click", exportCheckinsCSV);
+$("btnClearLogs").addEventListener("click", clearCheckins);
+$("btnRefreshGraphs").addEventListener("click", ()=>{ drawMetricChart(); drawWeeklyTonnage(); });
+
+$("btnAddSet").addEventListener("click", addLiftSet);
+$("btnClearDay").addEventListener("click", clearLiftDay);
+$("btnExportLiftCSV").addEventListener("click", exportLiftCSV);
+$("btnAutoWeek").addEventListener("click", thisWeekSummary);
+
+$("btnExportRoster").addEventListener("click", exportRoster);
+$("btnImportRoster").addEventListener("click", ()=>$("importFile").click());
+$("importFile").addEventListener("change", async (e)=>{
+  const f=e.target.files?.[0]; if(!f) return;
+  importRoster(await f.text());
+  e.target.value="";
+});
+
+["athleteName","sport","userMode","level","ft","inch","lb","days","goal","difficulty","seasonPhase","position","equip","focusPrimary","focusSecondary","psychOn","notes","age"].forEach(id=>{
+  $(id).addEventListener("input", render);
+  $(id).addEventListener("change", render);
+});
+
+(function initDates(){
+  const iso=new Date().toISOString().slice(0,10);
+  $("logDate").value=iso;
+  $("liftDate").value=iso;
+})();
+
+/* PWA install */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredPrompt=e; $("btnInstall").classList.remove("hide"); });
+$("btnInstall").addEventListener("click", async ()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("btnInstall").classList.add("hide"); });
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./service-worker.js").catch(()=>{}); }
+
+/* Init */
+loadCurrent();
+updatePositionOptions();
+populateExerciseList();
+renderLiftTable();
+renderRoster();
+render();
+drawWeeklyTonnage();
+drawMetricChart();
+</script>
+</body>
+</html>
