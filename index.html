@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <meta name="theme-color" content="#0e141c"/>
-  <link rel="manifest" href="manifest.json"/>
-  <title>Hybrid Athlete System</title>
-  <style>
-    :root{
+  
+    <style>
+:root{
+  --energy:#ff8a2a;
+  --good:#63d89b;
+
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
       --bg:#0b0f14; --panel:#101826; --panel2:#0c121b; --border:#263244;
       --text:#e9eef5; --muted:#b9c4d3; --accent:#9ecbff; --good:#9ae6b4;
@@ -105,12 +107,10 @@ button.secondary, .btn.secondary{
 button:disabled{ opacity: .6; cursor:not-allowed; }
 hr{ border:0; border-top:1px solid var(--border); opacity:.9; }
 pre, .mono{
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  background: rgba(255,255,255,.03);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 12px;
-  overflow:auto;
+ font-family: 'Roboto','Open Sans',Arial,Helvetica,sans-serif;
+ font-size:15px;
+ line-height:1.6;
+ letter-spacing:0.2px;
 }
 /* Better spacing on mobile */
 @media (max-width: 720px){
@@ -119,19 +119,148 @@ pre, .mono{
 }
 
 .mono{
- font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+ font-family: 'Roboto','Open Sans',Arial,Helvetica,sans-serif;
+ font-size:15px;
+ line-height:1.6;
+ letter-spacing:0.2px;
+}
+: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
  font-size:14px;
  line-height:1.5;
 }
+
+/* Onboarding overlay */
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:9999; }
+.overlay.hide{ display:none; }
+.overlayCard{ width:min(720px,100%); background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+.overlayTop{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.overlayTitle{ font-size:20px; font-weight:800; letter-spacing:-0.2px; }
+.overlayActions{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; }
+.stepNum{ display:inline-block; background:rgba(90,167,255,.12); border:1px solid rgba(90,167,255,.28); padding:4px 10px; border-radius:999px; font-size:12px; margin-bottom:8px; }
+.step h3{ margin:6px 0; font-weight:800; }
+.stat{ background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:16px; padding:12px; min-width: 180px; }
+.statValue{ font-size:22px; font-weight:800; letter-spacing:-0.3px; margin-top:4px; }
+
+.ckok{ color: var(--good) !important; }
+.ckbad{ color: var(--muted) !important; }
+
+/* Splash screen */
+.splash{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:10000; }
+.splashInner{ text-align:center; padding:22px; }
+.splashMark{ font-weight:900; letter-spacing:2px; font-size:28px; color:var(--text); }
+.splashTag{ margin-top:8px; font-weight:600; color:var(--muted); }
+.splash.hide{ display:none; }
+
+/* Onboarding pop */
+.overlayCard{ animation: popIn .22s ease-out; transform-origin: center; }
+@keyframes popIn{ from{ transform:scale(.96); opacity:.4;} to{ transform:scale(1); opacity:1;} }
+#onboardChecklist li{ margin:4px 0; }
+.ckok::before{ content:"✓ "; font-weight:900; }
+.ckbad::before{ content:"• "; font-weight:900; }
+
+/* v17 spacing */
+.brandBar{ position:sticky; top:0; z-index:9000; background:rgba(11,15,20,.92); backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
+.brandLeft{ display:flex; gap:12px; align-items:center; padding:12px 14px; }
+.logoMark{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(90,167,255,.10); border:1px solid rgba(90,167,255,.22); border-radius:14px; }
+.brandName{ font-weight:900; letter-spacing:1.6px; font-size:14px; }
+.brandTag{ font-size:12px; margin-top:2px; }
+
+section.grid{ gap:14px !important; }
+.card{ padding:16px !important; }
+.row{ gap:12px !important; }
+h1{ font-size:22px; }
+h2{ font-size:18px; margin:0 0 10px 0; font-weight:900; letter-spacing:-0.3px; }
+h3{ font-size:15px; margin:0 0 8px 0; font-weight:800; letter-spacing:-0.2px; }
+label{ margin-bottom:6px; display:block; }
+input, select, textarea{ margin-top:6px; }
+textarea{ resize:vertical; }
+button, .btn{ min-height:42px; }
+.muted{ line-height:1.45; }
+.mono{ padding:14px !important; white-space:pre-wrap; }
 </style>
 </head>
 <body>
+<div id="splashScreen" class="splash" role="status" aria-label="Loading">
+  <div class="splashInner">
+    <div class="splashMark">ATHLETEFORGE</div>
+    
+<div class="brandBar">
+  <div class="brandLeft">
+    <div class="logoMark" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 50L32 14L50 50" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 38H42" stroke="var(--energy)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M18 50H46" stroke="var(--text)" stroke-opacity=".9" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brandName">ATHLETEFORGE</div>
+      <div class="brandTag muted">Build Athletes. Boost Performance.</div>
+    </div>
+  </div>
+</div>
+<div class="splashTag">Build Athletes. Boost Performance.</div>
+  </div>
+</div>
+
+<div id="onboardOverlay" class="overlay hide" role="dialog" aria-modal="true" aria-label="Onboarding">
+  <div class="overlayCard">
+    <div class="overlayTop">
+      <div>
+        <div class="overlayTitle">Welcome</div>
+        <div class="overlaySub muted">Build Athletes. Boost Performance.</div>
+      </div>
+      <button id="btnDemoMode" type="button" class="btn secondary">Explore demo</button>
+    </div>
+
+    <div id="onboardStepWrap">
+      <div class="step" data-step="1">
+        <div class="stepNum">Step 1</div>
+        <div class="card" style="margin-top:12px; padding:12px">
+          <div class="muted" style="margin-bottom:8px"><b>Required fields</b><div class="muted" style="margin-top:6px">Complete these to generate your program:</div></div>
+          <ul id="onboardChecklist" style="margin:0 0 0 18px">
+            <li id="ckSport">Sport selected</li>
+            <li id="ckLevel">Level selected</li>
+            <li id="ckHeight">Height entered</li>
+            <li id="ckWeight">Weight entered</li>
+            <li id="ckDays">Training days selected</li>
+          </ul>
+          <div class="muted" id="onboardGateMsg" style="margin-top:8px"></div>
+        </div>
+        <h3>Build your athlete profile</h3>
+        <div class="muted">Choose your sport, development level (youth/HS/college), and season phase.</div>
+      </div>
+      <div class="step hide" data-step="2">
+        <div class="stepNum">Step 2</div>
+        <h3>Complete profile details</h3>
+        <div class="muted">Pick a primary focus. Secondary is optional.</div>
+      </div>
+      <div class="step hide" data-step="3">
+        <div class="stepNum">Step 3</div>
+        <h3>Generate your personal program</h3>
+        <div class="muted">Go to Program and follow the session. Log your sets and weights.</div>
+      </div>
+      <div class="step hide" data-step="4">
+        <div class="stepNum">Step 4</div>
+        <h3>Track progress & insights</h3>
+        <div class="muted">Use Progress for weekly summary, trends, and micro-goals.</div>
+      </div>
+    </div>
+
+    <div class="overlayActions">
+      <button id="btnOnboardBack" type="button" class="btn secondary">Back</button>
+      <div class="muted" id="onboardDots">● ○ ○ ○</div>
+      <button id="btnOnboardNext" type="button" class="btn">Next</button>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="wrap">
     <div class="brand">
       <div class="logo" aria-hidden="true"></div>
       <div>
-        <h1>Hybrid Athlete System</h1>
+        <h1>AthleteForge</h1>
         <div class="tag">Strength • Performance • Durability (Basketball + Football)</div>
       </div>
     </div>
@@ -149,11 +278,11 @@ pre, .mono{
     <button class="tab" role="tab" aria-selected="false" data-tab="program">Program</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="logger">Lift Logger</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="progress">Progress</button>
-<button role="tab" data-tab="faq" aria-selected="false">FAQ</button>
+<button role="tab" data-tab="method">Method</button><button role="tab" data-tab="faq" aria-selected="false">FAQ</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="roster">Roster</button>
   </div>
 
-  <section class="grid" id="tab-athlete">
+  <section class="grid" id="tab-athlete"><div class="card"><h2>Athlete Profile</h2><div id="profileSummary" class="muted">Complete setup to see profile.</div></div>
     <div class="card">
       <h2>Athlete inputs</h2>
 
@@ -200,13 +329,13 @@ pre, .mono{
         <div>
           <label>Height</label>
           <div class="row">
-            <input id="ft" type="number" min="3" max="8" value="5" placeholder="ft"/>
-            <input id="inch" type="number" min="0" max="11" value="11" placeholder="in"/>
+            <input id="ft" type="number" min="3" max="8" value="" placeholder="ft"/>
+            <input id="inch" type="number" min="0" max="11" value="" placeholder="in"/>
           </div>
         </div>
         <div>
           <label for="lb">Weight (lb)</label>
-          <input id="lb" type="number" min="60" max="500" value="179"/>
+          <input id="lb" type="number" min="60" max="500" value=""/>
         </div>
       </div>
 
@@ -314,6 +443,10 @@ pre, .mono{
       <div class="row">
         <div>
           <label for="notes">Notes (optional)</label>
+<div class="card" style="margin-top:12px; padding:14px">
+  <h3 style="margin:0 0 8px 0">
+</div>
+
           <input id="notes" placeholder="Position, injuries, schedule constraints, etc."/>
         </div>
         <div>
@@ -517,6 +650,17 @@ pre, .mono{
     </div>
   </section>
 <section class="grid hide" id="tab-roster">
+<div class="card">
+  <h2>Coach alerts</h2><ul><li>Low engagement</li><li>High weekly volume</li><li>Missing logs</li></ul><h2>Built-in reporting (schools/clubs)</h2>
+  <div class="muted" style="margin-bottom:10px">Visible in Coach modes. Calculations use stored logs on this device.</div>
+  <div class="row">
+    <div class="stat"><div class="statLabel muted">Attendance % (last 7 days)</div><div class="statValue" id="repAttendance">—</div></div>
+    <div class="stat"><div class="statLabel muted">Engagement (active athletes)</div><div class="statValue" id="repEngagement">—</div></div>
+    <div class="stat"><div class="statLabel muted">Progress trend</div><div class="statValue" id="repTrend">—</div></div>
+  </div>
+  <div class="muted" style="margin-top:10px">Tip: ask athletes to log at least one session per week for accurate reporting.</div>
+</div>
+
     <div class="card">
       <h2>Roster (Coach mode)</h2>
       <div class="row" style="margin-top:10px">
@@ -555,6 +699,10 @@ pre, .mono{
 <script>
 const $ = (id)=>document.getElementById(id);
 const LS = {
+  onboard: 'hybrid_onboard_v1',
+  reflections: (id)=>`hybrid_reflect_${id}` ,
+  demo: 'hybrid_demo_mode',
+
   current: "hybridAS_current_v2",
   roster: "hybridAS_roster_v2",
   logs: (athId)=>`hybridAS_checkins_v2_${athId}`,
@@ -991,6 +1139,30 @@ function setPerfUI(sport){
   }
 }
 
+
+function weekKey(dStr){
+  try{
+    const d = new Date(dStr+"T00:00:00");
+    const onejan = new Date(d.getFullYear(),0,1);
+    const day = Math.floor((d - onejan)/86400000);
+    const week = Math.floor((day + onejan.getDay())/7) + 1;
+    return `${d.getFullYear()}-W${String(week).padStart(2,"0")}`;
+  }catch{ return ""; }
+}
+function uniqDates(rows){
+  const s = new Set();
+  rows.forEach(r=>{ if(r.date) s.add(r.date); });
+  return Array.from(s).sort();
+}
+function sumTonnage(rows){
+  let total = 0;
+  rows.forEach(r=>{
+    const w = Number(r.weight||0);
+    const reps = Number(r.reps||0);
+    if(isFinite(w) && isFinite(reps)) total += w*reps;
+  });
+  return total;
+}
 function saveCurrent(){ localStorage.setItem(LS.current, JSON.stringify(currentAthlete())); }
 function loadCurrent(){
   const raw = localStorage.getItem(LS.current);
@@ -1433,7 +1605,7 @@ function resetAll(){
   $("athleteName").dataset.id="current";
   $("athleteName").value="";
   $("sport").value="basketball";
-  $("ft").value=5; $("inch").value=11; $("lb").value=179;
+  $("ft").value=""; $("inch").value=""; $("lb").value="";
   $("days").value=4; $("goal").value="recomp"; $("equip").value="gym";
   $("focusPrimary").value="faster"; $("focusSecondary").value="";
   $("psychOn").value="on";
@@ -1447,7 +1619,7 @@ function copySummary(){
   updatePositionOptions();
   const focusStr=`${focusLabel(a.focusPrimary)}${a.focusSecondary?` + ${focusLabel(a.focusSecondary)}`:""}`;
   const txt=[
-    "Hybrid Athlete System — Summary",
+    "AthleteForge — Summary",
     `Athlete: ${a.name}`,
     `Sport: ${a.sport}`,
     `Height: ${a.ft}'${a.inch}"`,
@@ -1554,7 +1726,280 @@ $("btnInstall").addEventListener("click", async ()=>{ if(!deferredPrompt) return
 
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./service-worker.js").catch(()=>{}); }
 
+
+
+function validateCoreInputs(){
+  const sport = ($("sport")?$("sport").value:"");
+  const level = ($("level")?$("level").value:"");
+  const ft = ($("ft")?String($("ft").value).trim():"");
+  const inch = ($("inch")?String($("inch").value).trim():"");
+  const lb = ($("lb")?String($("lb").value).trim():"");
+  const days = ($("days")?String($("days").value).trim():"");
+
+  const okSport = !!sport && sport!=="none";
+  const okLevel = !!level;
+  const okHeight = ft!=="" && inch!=="" && isFinite(Number(ft)) && isFinite(Number(inch));
+  const okWeight = lb!=="" && isFinite(Number(lb)) && Number(lb)>0;
+  const okDays = days!=="" && isFinite(Number(days)) && Number(days)>0;
+
+  const set = (id, ok)=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle("ckok", ok);
+    el.classList.toggle("ckbad", !ok);
+  };
+  set("ckSport", okSport);
+  set("ckLevel", okLevel);
+  set("ckHeight", okHeight);
+  set("ckWeight", okWeight);
+  set("ckDays", okDays);
+
+  const msg = document.getElementById("onboardGateMsg");
+  if(msg){
+    msg.textContent = (okSport && okLevel && okHeight && okWeight && okDays)
+      ? "Ready. Tap Finish to generate your program."
+      : "Enter the required info on the Athlete tab to continue (or choose Explore demo).";
+  }
+  return okSport && okLevel && okHeight && okWeight && okDays;
+}
+function maybeShowOnboarding(){
+  const done = localStorage.getItem(LS.onboard);
+  if(done) return;
+  const ov = document.getElementById("onboardOverlay");
+  if(!ov) return;
+  ov.classList.remove("hide");
+  let step = 1;
+  const total = 4;
+  const dots = document.getElementById("onboardDots");
+  const setStep = (n)=>{
+    step = Math.max(1, Math.min(total, n));
+    ov.querySelectorAll(".step").forEach(el=>{
+      el.classList.toggle("hide", Number(el.dataset.step)!==step);
+    });
+    if(dots){
+      const arr = Array.from({length:total}, (_,i)=> i+1===step ? "●" : "○");
+      dots.textContent = arr.join(" ");
+    }
+    const nextBtn = document.getElementById("btnOnboardNext");
+    if(nextBtn) nextBtn.textContent = (step===total) ? "Finish" : "Next";
+    const backBtn = document.getElementById("btnOnboardBack");
+    if(backBtn) backBtn.disabled = (step===1);
+  };
+  const close = ()=>{ localStorage.setItem(LS.onboard, "1"); ov.classList.add("hide"); };
+  document.getElementById("btnDemoMode")?.addEventListener("click", ()=>{ localStorage.setItem(LS.demo,"1"); ov.classList.add("hide"); });
+  document.getElementById("btnOnboardBack")?.addEventListener("click", ()=>setStep(step-1));
+  document.getElementById("btnOnboardNext")?.addEventListener("click", ()=>{
+    if(step===total) close(); else setStep(step+1);
+  });
+  setStep(1);
+}
+
+
+function updateProfileSummary(){
+  const a = currentAthlete();
+  const el = document.getElementById("profileSummary");
+  if(!el) return;
+  if(!a || !a.sport){
+    el.textContent = "Complete setup to see profile.";
+    return;
+  }
+  el.innerHTML = `
+  <b>Sport:</b> ${escapeHtml(a.sport)}<br>
+  <b>Level:</b> ${escapeHtml(a.level)}<br>
+  <b>Height:</b> ${escapeHtml(a.ft)}'${escapeHtml(a.inch)}"<br>
+  <b>Weight:</b> ${escapeHtml(a.lb)} lbs<br>
+  <b>Training days:</b> ${escapeHtml(a.days)} / week<br>
+  <b>Primary focus:</b> ${escapeHtml(a.focusPrimary||"")}<br>
+  <b>Secondary focus:</b> ${escapeHtml(a.focusSecondary||"None")}
+  `;
+}
+function computeWeeklySummary(){
+  const a = currentAthlete();
+  const rows = liftRowsGet();
+  const dates = uniqDates(rows);
+  const wkSessions = document.getElementById("wkSessions");
+  const wkTonnage = document.getElementById("wkTonnage");
+  const wkFocusHit = document.getElementById("wkFocusHit");
+  if(!wkSessions || !wkTonnage || !wkFocusHit) return;
+
+  if(!dates.length){
+    wkSessions.textContent = "0";
+    wkTonnage.textContent = "0";
+    wkFocusHit.textContent = "—";
+    return;
+  }
+  const now = new Date();
+  const cutoff = new Date(now.getTime() - 7*86400000);
+  const recentDates = dates.filter(ds=>{
+    const d = new Date(ds+"T00:00:00");
+    return d >= cutoff && d <= now;
+  });
+  wkSessions.textContent = String(recentDates.length);
+
+  const recentRows = rows.filter(r=> recentDates.includes(r.date));
+  const ton = sumTonnage(recentRows);
+  wkTonnage.textContent = ton ? ton.toLocaleString() : "0";
+
+  const planned = Number(a.days||0);
+  if(planned>0){
+    const pct = Math.min(100, Math.round((recentDates.length/planned)*100));
+    wkFocusHit.textContent = pct + "%";
+  } else {
+    wkFocusHit.textContent = "—";
+  }
+}
+
+function generateMicroGoals(){
+  const a = currentAthlete();
+  const ul = document.getElementById("microGoals");
+  if(!ul) return;
+
+  const goals = [];
+  const primary = a.focusPrimary || "faster";
+  const days = Number(a.days||4);
+  const sport = a.sport || "basketball";
+
+  if(primary==="faster"){
+    goals.push(`Hit ${Math.min(3, Math.max(2, Math.round(days/2)))} sprint exposures this week (quality reps, full recovery).`);
+  } else if(primary==="jump"){
+    goals.push("Complete 2 jump/landing quality sessions this week (stop if contacts get sloppy).");
+  } else if(primary==="explosive"){
+    goals.push("Complete 2 power sessions this week (explosive intent, clean reps).");
+  } else if(primary==="size"){
+    goals.push(`Log ${Math.min(4, Math.max(3, days))} strength sessions this week.`);
+  } else {
+    goals.push("Complete 2 durability sessions this week (mobility + core + unilateral balance).");
+  }
+
+  if(sport==="basketball" || sport==="volleyball"){
+    goals.push("Jump skill: add 5–10 quality approach jumps across the week.");
+  }
+  if(sport==="football" || sport==="baseball"){
+    goals.push("Acceleration: perform 6–10 crisp 10–20 yd sprints across the week (full recovery).");
+  }
+
+  goals.push("Track weekly: refresh graphs and review your summary.");
+  ul.innerHTML = goals.map(g=>`<li>${escapeHtml(g)}</li>`).join("");
+}
+
+function reflectionGet(){
+  const a = currentAthlete();
+  try{ return JSON.parse(localStorage.getItem(LS.reflections(a.id)) || "{}"); }catch{ return {}; }
+}
+function reflectionSet(obj){
+  const a = currentAthlete();
+  localStorage.setItem(LS.reflections(a.id), JSON.stringify(obj));
+}
+function loadReflectionForCurrentWeek(){
+  const hardest = document.getElementById("reflectHardest");
+  const improve = document.getElementById("reflectImprove");
+  const saved = document.getElementById("reflectionSaved");
+  if(!hardest || !improve || !saved) return;
+  const wk = weekKey(new Date().toISOString().slice(0,10));
+  const obj = reflectionGet();
+  hardest.value = obj[wk]?.hardest || "";
+  improve.value = obj[wk]?.improve || "";
+  saved.textContent = obj[wk] ? `Saved for ${wk}` : "";
+}
+function saveReflection(){
+  const hardest = document.getElementById("reflectHardest");
+  const improve = document.getElementById("reflectImprove");
+  const saved = document.getElementById("reflectionSaved");
+  if(!hardest || !improve || !saved) return;
+  const wk = weekKey(new Date().toISOString().slice(0,10));
+  const obj = reflectionGet();
+  obj[wk] = {
+    hardest: (hardest.value||"").trim(),
+    improve: (improve.value||"").trim(),
+    savedAt: new Date().toISOString()
+  };
+  reflectionSet(obj);
+  saved.textContent = `Saved for ${wk}`;
+}
+function clearReflection(){
+  const hardest = document.getElementById("reflectHardest");
+  const improve = document.getElementById("reflectImprove");
+  const saved = document.getElementById("reflectionSaved");
+  if(!hardest || !improve || !saved) return;
+  const wk = weekKey(new Date().toISOString().slice(0,10));
+  const obj = reflectionGet();
+  delete obj[wk];
+  reflectionSet(obj);
+  hardest.value="";
+  improve.value="";
+  saved.textContent = "";
+}
+
+function computeReporting(){
+  const att = document.getElementById("repAttendance");
+  const eng = document.getElementById("repEngagement");
+  const tr  = document.getElementById("repTrend");
+  if(!att || !eng || !tr) return;
+
+  const mode = ($("userMode")?$("userMode").value:"athlete");
+  const isCoach = mode !== "athlete";
+  if(!isCoach){ att.textContent="—"; eng.textContent="—"; tr.textContent="—"; return; }
+
+  const roster = rosterGet();
+  if(!roster.length){ att.textContent="—"; eng.textContent="—"; tr.textContent="—"; return; }
+
+  const now = new Date();
+  const cutoff = new Date(now.getTime() - 7*86400000);
+  const cutoff2 = new Date(now.getTime() - 14*86400000);
+  const prevEnd = new Date(now.getTime() - 7*86400000);
+
+  let plannedTotal = 0;
+  let sessionsTotal = 0;
+  let active = 0;
+  let trendSum = 0;
+  let trendN = 0;
+
+  roster.forEach(a=>{
+    plannedTotal += Number(a.days||0);
+    let rows=[];
+    try{ rows = JSON.parse(localStorage.getItem(LS.liftLogs(a.id)) || "[]"); }catch{ rows=[]; }
+    const datesNow = uniqDates(rows).filter(ds=>{
+      const d = new Date(ds+"T00:00:00");
+      return d>=cutoff && d<=now;
+    });
+    sessionsTotal += datesNow.length;
+    if(datesNow.length>0) active += 1;
+
+    const datesPrev = uniqDates(rows).filter(ds=>{
+      const d = new Date(ds+"T00:00:00");
+      return d>=cutoff2 && d<prevEnd;
+    });
+
+    const tonNow = sumTonnage(rows.filter(r=>datesNow.includes(r.date)));
+    const tonPrev = sumTonnage(rows.filter(r=>datesPrev.includes(r.date)));
+    if(tonPrev>0){
+      trendSum += ((tonNow-tonPrev)/tonPrev)*100;
+      trendN += 1;
+    }
+  });
+
+  if(plannedTotal>0){
+    const pct = Math.min(100, Math.round((sessionsTotal/plannedTotal)*100));
+    att.textContent = pct + "%";
+  } else att.textContent="—";
+
+  eng.textContent = `${active}/${roster.length}`;
+
+  if(trendN>0){
+    const avg = Math.round(trendSum/trendN);
+    tr.textContent = (avg>=0?"+":"") + avg + "%";
+  } else tr.textContent="—";
+}
+
+function hideSplash(){
+  const el = document.getElementById("splashScreen");
+  if(!el) return;
+  el.classList.add("hide");
+}
 /* Init */
+setTimeout(hideSplash, 1500);
+
+
 loadCurrent();
 updatePositionOptions();
 populateExerciseList();
